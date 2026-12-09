@@ -1,0 +1,356 @@
+<style>
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    height: auto;
+    min-height: 100dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y;
+  }
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    height: auto;
+    min-height: 100dvh;
+    max-width: 100%;
+    overflow-x: clip;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y;
+  }
+
+  /* Optimasi sentuhan & anti auto-zoom di layar HP */
+  @media (max-width: 640px) {
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+    .form-input, .btn-primary, .btn-secondary, .btn-back {
+      min-height: 44px;
+    }
+  }
+
+  /* Super-App Menu Grid */
+  .superapp-menu-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    transition: transform 0.14s ease;
+  }
+  .superapp-menu-item:active {
+    transform: scale(0.94);
+  }
+  .superapp-icon-circle {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 9999px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .dark .superapp-icon-circle {
+    background-color: #1e293b;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+  .superapp-menu-item:hover .superapp-icon-circle {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 119, 182, 0.14);
+  }
+  .superapp-menu-item span {
+    font-size: 0.68rem;
+    line-height: 1.2;
+    font-weight: 600;
+    color: #334155;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .dark .superapp-menu-item span {
+    color: #cbd5e1;
+  }
+
+  /* Tombol Kembali */
+  .btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.75rem;
+    border-radius: 0.75rem;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #0077b6;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    transition: background-color 0.15s ease;
+  }
+  .dark .btn-back {
+    background-color: #1e293b;
+    border-color: #334155;
+    color: #38bdf8;
+  }
+
+  /* Konten Utama Anti-Terpotong Bottom Nav */
+  .main-content-area {
+    padding-bottom: 100px !important;
+  }
+
+  /* Mobile Bottom Navigation (Grid 5 Kolom Presisi) */
+  .bottom-nav-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 999;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    justify-items: center;
+    padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+  }
+  .bottom-nav-fab-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+  .bottom-nav-fab {
+    width: 48px;
+    height: 48px;
+    margin-top: -12px;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+  .mobile-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: 100%;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 9.5px;
+    line-height: 1.1;
+    white-space: nowrap;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #94a3b8;
+    padding: 4px 2px;
+    border-radius: 0.75rem;
+    transition: color 0.15s ease;
+  }
+  .mobile-nav-item i {
+    font-size: 20px;
+    line-height: 1;
+  }
+  .mobile-nav-item.active {
+    color: #0077b6;
+  }
+  .dark .mobile-nav-item.active {
+    color: #38bdf8;
+  }
+
+  /* Modal System */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background-color: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .modal-backdrop.hidden {
+    display: none !important;
+    pointer-events: none !important;
+  }
+  .modal-card {
+    background-color: #ffffff;
+    border-radius: 1.5rem;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.3);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    animation: modalPop 0.18s ease-out;
+  }
+  .dark .modal-card {
+    background-color: #1e293b;
+    border-color: #334155;
+  }
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.15rem;
+    border-bottom: 1px solid #f1f5f9;
+    background-color: #f8fafc;
+  }
+  .dark .modal-header {
+    background-color: #0f172a;
+    border-color: #334155;
+  }
+
+  @keyframes modalPop {
+    from { opacity: 0; transform: scale(0.96) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  /* Form Controls & Buttons */
+  .form-label {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.3rem;
+  }
+  .dark .form-label {
+    color: #94a3b8;
+  }
+  .form-input {
+    width: 100%;
+    padding: 0.55rem 0.8rem;
+    border-radius: 0.75rem;
+    border: 1px solid #e2e8f0;
+    background-color: #ffffff;
+    font-size: 0.85rem;
+    color: #0f172a;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .dark .form-input {
+    background-color: #0f172a;
+    border-color: #334155;
+    color: #f8fafc;
+  }
+  .form-input:focus {
+    border-color: #0077b6;
+    box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.15);
+  }
+  .btn-primary {
+    padding: 0.6rem 1.15rem;
+    border-radius: 0.75rem;
+    background-color: #0077b6;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    transition: background-color 0.15s ease;
+  }
+  .btn-primary:hover {
+    background-color: #005f87;
+  }
+  .btn-primary:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+  .btn-secondary {
+    padding: 0.6rem 1rem;
+    border-radius: 0.75rem;
+    background-color: #f1f5f9;
+    color: #334155;
+    font-weight: 700;
+    font-size: 0.85rem;
+    transition: background-color 0.15s ease;
+  }
+  .dark .btn-secondary {
+    background-color: #334155;
+    color: #e2e8f0;
+  }
+
+  /* Absensi Status Pills */
+  .absen-pill {
+    padding: 0.35rem 0.65rem;
+    border-radius: 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border: 1px solid #e2e8f0;
+    background-color: #ffffff;
+    color: #64748b;
+    transition: all 0.15s ease;
+  }
+  .dark .absen-pill {
+    background-color: #0f172a;
+    border-color: #334155;
+    color: #94a3b8;
+  }
+  .absen-pill[data-status="Hadir"].selected {
+    background-color: #059669;
+    border-color: #059669;
+    color: #ffffff;
+  }
+  .absen-pill[data-status="Sakit"].selected {
+    background-color: #0284c7;
+    border-color: #0284c7;
+    color: #ffffff;
+  }
+  .absen-pill[data-status="Izin"].selected {
+    background-color: #d97706;
+    border-color: #d97706;
+    color: #ffffff;
+  }
+  .absen-pill[data-status="Alpa"].selected {
+    background-color: #e11d48;
+    border-color: #e11d48;
+    color: #ffffff;
+  }
+
+  /* Toast Animation */
+  .toast-item {
+    animation: toastSlideIn 0.22s ease-out;
+  }
+  @keyframes toastSlideIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Print Rules for Rapot Digital & Kartu Siswa */
+  @media print {
+    body * {
+      visibility: hidden;
+    }
+    body:not(.printing-kartu) #rapotPrintableArea,
+    body:not(.printing-kartu) #rapotPrintableArea * {
+      visibility: visible;
+    }
+    body:not(.printing-kartu) #rapotPrintableArea {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+      max-height: none !important;
+      overflow: visible !important;
+      background: white;
+      color: black;
+      padding: 20px;
+    }
+    body.printing-kartu #detailSiswaHeader,
+    body.printing-kartu #detailSiswaHeader * {
+      visibility: visible;
+    }
+    body.printing-kartu #detailSiswaHeader {
+      position: fixed;
+      left: 20px;
+      top: 20px;
+      width: 380px;
+      background: white;
+    }
+    .no-print {
+      display: none !important;
+    }
+  }
+</style>

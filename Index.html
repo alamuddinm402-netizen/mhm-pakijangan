@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MHM PAKIJANGAN — Management Hub Madrasah</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    };
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <?!= include('Stylesheet'); ?>
+</head>
+<body class="bg-slate-200 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased transition-colors duration-200">
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div id="toastContainer" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4"></div>
+
+  <!-- ===================================================================== -->
+  <!-- WRAPPER MOBILE SUPER-APP (PROPORSIONAL DI HP & LAPTOP)                -->
+  <!-- ===================================================================== -->
+  <div class="max-w-md md:max-w-3xl lg:max-w-5xl mx-auto min-h-[100dvh] h-auto bg-slate-50 dark:bg-slate-900 shadow-2xl relative overflow-x-clip touch-pan-y flex flex-col transition-colors duration-200">
+
+    <!-- =================================================================== -->
+    <!-- HALAMAN LOGIN                                                       -->
+    <!-- =================================================================== -->
+    <div id="loginView" class="flex-1 min-h-[100dvh] h-auto touch-pan-y flex flex-col justify-between bg-slate-50 dark:bg-slate-900">
+      <div class="bg-gradient-to-br from-[#005f87] via-[#0077b6] to-[#0096c7] rounded-b-[36px] px-6 pt-12 pb-10 text-white shadow-lg">
+        <div class="flex items-center justify-between mb-6">
+          <span class="text-[11px] font-bold tracking-[0.2em] uppercase text-sky-100">MANAGEMENT HUB</span>
+          <button type="button" onclick="toggleDarkMode()" class="bg-white/20 hover:bg-white/30 rounded-xl p-2.5 text-white transition" title="Toggle Mode Gelap">
+            <i class="fa-solid fa-moon dark-mode-icon"></i>
+          </button>
+        </div>
+        <div class="flex items-center gap-3.5">
+          <div id="loginLogoBox" class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center text-2xl shadow-inner border border-white/25 overflow-hidden shrink-0">
+            <i class="fa-solid fa-mosque"></i>
+          </div>
+          <div>
+            <h1 class="text-2xl font-extrabold tracking-tight leading-none">MHM PAKIJANGAN</h1>
+            <p class="text-sky-100 text-xs mt-1.5 font-medium">Sistem Informasi & Administrasi Madrasah</p>
+          </div>
+        </div>
+      </div>
+
+      <form id="loginForm" class="p-6 space-y-5 flex-1 flex flex-col justify-center">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 shadow-sm border border-slate-100 dark:border-slate-700 space-y-4">
+          <div>
+            <label class="form-label">Username</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none"><i class="fa-solid fa-user"></i></span>
+              <input type="text" id="loginUsername" required autocomplete="username" placeholder="Masukkan username"
+                class="form-input pl-10">
+            </div>
+          </div>
+
+          <div>
+            <label class="form-label">Password</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none"><i class="fa-solid fa-lock"></i></span>
+              <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Masukkan password"
+                class="form-input pl-10 pr-10">
+              <button type="button" onclick="togglePasswordVisibility('loginPassword', this, event)" aria-label="Lihat atau sembunyikan password" class="absolute inset-y-0 right-0 pr-3.5 pl-2 z-10 flex items-center text-slate-400 hover:text-slate-600 touch-manipulation">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" id="btnLogin"
+            class="w-full py-3.5 bg-gradient-to-r from-[#005f87] to-[#0096c7] hover:opacity-95 active:scale-[0.99] text-white font-bold rounded-2xl shadow-lg shadow-sky-600/25 transition flex items-center justify-center gap-2 text-sm">
+            <span>Masuk ke Sistem</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </form>
+
+      <p class="text-center text-[11px] text-slate-400 pb-6">MHM PAKIJANGAN • Sistem Informasi Madrasah</p>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SHELL APLIKASI UTAMA                                                -->
+    <!-- =================================================================== -->
+    <div id="appShell" class="hidden flex-1 flex flex-col">
+
+      <!-- HEADER BIRU MELENGKUNG + SEARCH BAR MENGAMBANG -->
+      <header id="superAppHeader" class="relative z-20">
+        <div class="bg-gradient-to-br from-[#005f87] via-[#0077b6] to-[#0096c7] rounded-b-[28px] px-5 pt-5 pb-10 text-white shadow-lg">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div id="headerLogoBox" class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center text-xl shadow-inner border border-white/25 overflow-hidden shrink-0">
+                <i class="fa-solid fa-mosque"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[10px] font-bold tracking-[0.18em] uppercase text-sky-100/90">MANAGEMENT HUB</p>
+                <h1 class="text-xl font-extrabold tracking-tight leading-tight mt-0.5 truncate">MHM PAKIJANGAN</h1>
+                <p class="text-xs text-sky-100 mt-0.5 truncate" id="headerUserInfo">-</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="toggleDarkMode()" class="bg-white/20 hover:bg-white/30 rounded-xl p-2.5 text-white transition" title="Mode Gelap">
+                <i class="fa-solid fa-moon text-sm dark-mode-icon"></i>
+              </button>
+              <button type="button" onclick="openNotificationModal()" class="bg-white/20 hover:bg-white/30 rounded-xl p-2.5 text-white transition relative" title="Notifikasi">
+                <i class="fa-solid fa-bell text-sm"></i>
+                <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-400"></span>
+              </button>
+              <button type="button" onclick="logoutUser()" class="bg-white/20 hover:bg-rose-500/70 rounded-xl p-2.5 text-white transition" title="Keluar">
+                <i class="fa-solid fa-right-from-bracket text-sm"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- FLOATING SEARCH BAR -->
+        <div class="px-5 -mt-6">
+          <div class="bg-white dark:bg-slate-800 rounded-full shadow-md border border-slate-100 dark:border-slate-700 flex items-center px-4 py-2.5 gap-3">
+            <i class="fa-solid fa-magnifying-glass text-[#0077b6] dark:text-sky-400 text-sm"></i>
+            <input type="text" id="globalSearchInput" oninput="handleGlobalSearch(this.value)"
+              placeholder="Cari Siswa (Nama/NIK/Kelas)..."
+              class="w-full bg-transparent text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 outline-none">
+            <button type="button" id="btnClearGlobalSearch" onclick="clearGlobalSearch()" class="hidden text-slate-400 hover:text-slate-600 text-xs">
+              <i class="fa-solid fa-circle-xmark"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- KONTEN UTAMA -->
+      <main class="main-content-area flex-1 px-4 pt-5 space-y-5">
+
+        <!-- =============================================================== -->
+        <!-- SECTION: BERANDA (GRID IKON BERKATEGORI)                        -->
+        <!-- =============================================================== -->
+        <section id="section-dashboard" class="app-section space-y-5">
+
+          <div class="flex items-center justify-between px-1">
+            <span class="text-xs font-bold italic text-slate-400 tracking-wide">LAYANAN KAMI</span>
+            <button type="button" onclick="loadDashboard()" class="text-[11px] font-bold text-[#0077b6] dark:text-sky-400 hover:underline">
+              <i class="fa-solid fa-rotate mr-1"></i>Refresh
+            </button>
+          </div>
+
+          <!-- KATEGORI 1: DATA & PENDIDIKAN -->
+          <div class="space-y-2.5">
+            <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-1">DATA &amp; PENDIDIKAN</h2>
+            <div class="grid grid-cols-4 gap-3 text-center">
+              <button type="button" onclick="navigateTo('siswa')" class="superapp-menu-item">
+                <div class="superapp-icon-circle text-[#0077b6]"><i class="fa-solid fa-user-graduate text-xl"></i></div>
+                <span>Data Siswa</span>
+              </button>
+              <button type="button" onclick="navigateTo('absensi')" class="superapp-menu-item">
+                <div class="superapp-icon-circle text-emerald-600"><i class="fa-solid fa-clipboard-check text-xl"></i></div>
+                <span>Absen Siswa</span>
+              </button>
+              <button type="button" onclick="navigateAdminOrWarn('absen-asatidz')" class="superapp-menu-item admin-only">
+                <div class="superapp-icon-circle text-teal-600"><i class="fa-solid fa-user-check text-xl"></i></div>
+                <span>Absen Asatidz</span>
+              </button>
+              <button type="button" onclick="openQuickRapotPicker()" class="superapp-menu-item">
+                <div class="superapp-icon-circle text-violet-600"><i class="fa-solid fa-award text-xl"></i></div>
+                <span>Rapot Digital</span>
+              </button>
+              <button type="button" onclick="navigateTo('mapel')" class="superapp-menu-item">
+                <div class="superapp-icon-circle text-purple-600"><i class="fa-solid fa-book-open text-xl"></i></div>
+                <span>Mata Pelajaran</span>
+              </button>
+              <button type="button" onclick="navigateAdminOrWarn('guru')" class="superapp-menu-item admin-only">
+                <div class="superapp-icon-circle text-amber-500"><i class="fa-solid fa-chalkboard-user text-xl"></i></div>
+                <span>Data Asatidz</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- KATEGORI 2: ADMINISTRASI & REKAP ABSENSI -->
+          <div class="space-y-2.5">
+            <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-1">ADMINISTRASI &amp; REKAP ABSENSI</h2>
+            <div class="grid grid-cols-4 gap-3 text-center">
+              <button type="button" onclick="navigateTo('rekap-siswa')" class="superapp-menu-item">
+                <div class="superapp-icon-circle text-sky-600"><i class="fa-solid fa-chart-column text-xl"></i></div>
+                <span>Rekap Absen Siswa</span>
+              </button>
+              <button type="button" onclick="navigateAdminOrWarn('rekap-asatidz')" class="superapp-menu-item admin-only">
+                <div class="superapp-icon-circle text-cyan-600"><i class="fa-solid fa-clipboard-user text-xl"></i></div>
+                <span>Rekap Absen Asatidz</span>
+              </button>
+              <button type="button" onclick="navigateAdminOrWarn('arsip')" class="superapp-menu-item admin-only">
+                <div class="superapp-icon-circle text-blue-600"><i class="fa-solid fa-folder-open text-xl"></i></div>
+                <span>Arsip Ijazah</span>
+              </button>
+              <button type="button" onclick="openUploadDokumenSiswa()" class="superapp-menu-item">
+                <div class="superapp-icon-circle text-indigo-600"><i class="fa-solid fa-id-card text-xl"></i></div>
+                <span>Upload KK/Foto</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- KATEGORI 3: KEUANGAN & INVENTARIS -->
+          <div class="space-y-2.5">
+            <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-1">KEUANGAN &amp; INVENTARIS</h2>
+            <div class="grid grid-cols-4 gap-3 text-center">
+              <button type="button" onclick="navigateTo('keuangan')" class="superapp-menu-item">
+                <div class="superapp-icon-circle text-emerald-600"><i class="fa-solid fa-sack-dollar text-xl"></i></div>
+                <span>Keuangan Madrasah</span>
+              </button>
+              <button type="button" onclick="navigateTo('asatidz')" class="superapp-menu-item">
+                <div class="superapp-icon-circle text-sky-600"><i class="fa-solid fa-hand-holding-dollar text-xl"></i></div>
+                <span>Setoran Asatidz</span>
+              </button>
+              <button type="button" onclick="navigateTo('rekap-setoran')" class="superapp-menu-item">
+                <div class="superapp-icon-circle text-teal-600"><i class="fa-solid fa-chart-pie text-xl"></i></div>
+                <span>Rekap Setoran Kelas</span>
+              </button>
+              <button type="button" onclick="navigateAdminOrWarn('inventaris')" class="superapp-menu-item admin-only">
+                <div class="superapp-icon-circle text-orange-500"><i class="fa-solid fa-boxes-stacked text-xl"></i></div>
+                <span>Inventaris Madrasah</span>
+              </button>
+              <button type="button" onclick="openLogoModal()" class="superapp-menu-item admin-only">
+                <div class="superapp-icon-circle text-pink-600"><i class="fa-solid fa-image text-xl"></i></div>
+                <span>Upload Logo</span>
+              </button>
+              <button type="button" onclick="openUbahPasswordModal()" class="superapp-menu-item">
+                <div class="superapp-icon-circle text-slate-700 dark:text-slate-200"><i class="fa-solid fa-key text-xl"></i></div>
+                <span>Ubah Password</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECTION: ABSENSI CENTANG                                        -->
+        <!-- =============================================================== -->
+        <section id="section-absensi" class="app-section hidden space-y-4">
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="navigateTo('dashboard')" class="btn-back">
+              <i class="fa-solid fa-arrow-left"></i> Kembali
+            </button>
+            <h2 class="text-base font-extrabold text-slate-900 dark:text-white">Absen Siswa</h2>
+          </div>
+
+          <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-xs space-y-3">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="form-label">Tanggal</label>
+                <input type="date" id="absenTanggal" class="form-input text-xs">
+              </div>
+              <div>
+                <label class="form-label">Kelas</label>
+                <select id="absenKelas" class="form-input text-xs bg-white dark:bg-slate-900"></select>
+              </div>
+            </div>
+            <button type="button" id="btnLoadAbsensi" onclick="loadAbsensiList()" class="w-full py-2.5 rounded-xl bg-[#0077b6] hover:bg-[#005f87] text-white font-bold text-xs transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-magnifying-glass"></i> Tampilkan Daftar Siswa
+            </button>
+          </div>
+
+          <div id="absensiResultBox" class="hidden bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-xs overflow-hidden">
+            <div class="p-3.5 border-b border-slate-100 dark:border-slate-700 flex items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/80">
+              <div>
+                <span id="absenStatusBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Belum Disimpan</span>
+                <p id="absenCountText" class="text-[11px] text-slate-500 mt-1">0 siswa</p>
+              </div>
+              <button type="button" onclick="markAllHadir()" class="text-[11px] font-bold px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+                <i class="fa-solid fa-check-double mr-1"></i>Semua Hadir
+              </button>
+            </div>
+            <div id="absensiListContainer" class="divide-y divide-slate-100 dark:divide-slate-700"></div>
+            <div class="p-3.5 border-t border-slate-100 dark:border-slate-700">
+              <button type="button" id="btnSaveAbsensi" onclick="submitAbsensiBatch()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-floppy-disk"></i> Simpan Absensi Sekaligus
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECTION: DATA SISWA, SYAHRIYAH & RAPOT                          -->
+        <!-- =============================================================== -->
+        <section id="section-siswa" class="app-section hidden space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <button type="button" onclick="navigateTo('dashboard')" class="btn-back">
+                <i class="fa-solid fa-arrow-left"></i> Kembali
+              </button>
+              <h2 class="text-base font-extrabold text-slate-900 dark:text-white">Data Siswa</h2>
+            </div>
+            <button type="button" onclick="openSiswaModal()" class="px-3 py-2 rounded-xl bg-[#0077b6] hover:bg-[#005f87] text-white font-bold text-xs flex items-center gap-1.5">
+              <i class="fa-solid fa-plus"></i> Tambah
+            </button>
+          </div>
+
+          <div class="flex gap-2">
+            <input type="text" id="searchSiswa" oninput="renderSiswaList()" placeholder="Filter nama / NIK..." class="form-input text-xs flex-1">
+            <select id="filterKelasSiswa" onchange="loadSiswaData()" class="form-input text-xs w-32 bg-white dark:bg-slate-800"></select>
+          </div>
+
+          <div id="siswaGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECTION: MATA PELAJARAN & KITAB                                 -->
+        <!-- =============================================================== -->
+        <section id="section-mapel" class="app-section hidden space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <button type="button" onclick="navigateTo('dashboard')" class="btn-back">
+                <i class="fa-solid fa-arrow-left"></i> Kembali
+              </button>
+              <h2 class="text-base font-extrabold text-slate-900 dark:text-white">Mata Pelajaran &amp; Kitab</h2>
+            </div>
+            <button type="button" onclick="openMapelModal()" class="admin-only px-3 py-2 rounded-xl bg-[#0077b6] hover:bg-[#005f87] text-white font-bold text-xs flex items-center gap-1.5">
+              <i class="fa-solid fa-plus"></i> Tambah
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-2">
+            <select id="filterMapelKelas" onchange="loadMapelData()" class="form-input text-xs bg-white dark:bg-slate-800"></select>
+          </div>
+
+          <div id="mapelListCards" class="space-y-2.5"></div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECTION: MANAJEMEN GURU (ADMIN)                                 -->
+        <!-- =============================================================== -->
+        <section id="section-guru" class="app-section hidden space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <button type="button" onclick="navigateTo('dashboard')" class="btn-back">
+                <i class="fa-solid fa-arrow-left"></i> Kembali
+              </button>
+              <h2 class="text-base font-extrabold text-slate-900 dark:text-white">Data Asatidz</h2>
+            </div>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="downloadDataGuruCsv()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5">
+                <i class="fa-solid fa-download"></i> Download
+              </button>
+              <button type="button" onclick="openGuruModal()" class="px-3 py-2 rounded-xl bg-[#0077b6] text-white font-bold text-xs flex items-center gap-1.5">
+                <i class="fa-solid fa-user-plus"></i> Tambah
+              </button>
+            </div>
+          </div>
+          <div id="guruListCards" class="space-y-3"></div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECTION: INVENTARIS MADRASAH (ADMIN)                            -->
+        <!-- =============================================================== -->
+        <section id="section-inventaris" class="app-section hidden space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <button type="button" onclick="navigateTo('dashboard')" class="btn-back">
+                <i class="fa-solid fa-arrow-left"></i> Kembali
+              </button>
+              <h2 class="text-base font-extrabold text-slate-900 dark:text-white">Inventaris</h2>
+            </div>
+            <button type="button" onclick="openInventarisModal()" class="px-3 py-2 rounded-xl bg-[#0077b6] text-white font-bold text-xs flex items-center gap-1.5">
+              <i class="fa-solid fa-plus"></i> Tambah
+            </button>
+          </div>
+          <div id="inventarisListCards" class="space-y-3"></div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECTION: ARSIP MADRASAH (ADMIN)                                 -->
+        <!-- =============================================================== -->
+        <section id="section-arsip" class="app-section hidden space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <button type="button" onclick="navigateTo('dashboard')" class="btn-back">
+                <i class="fa-solid fa-arrow-left"></i> Kembali
+              </button>
+              <h2 class="text-base font-extrabold text-slate-900 dark:text-white">Arsip Ijazah Santri</h2>
+            </div>
+            <button type="button" onclick="openArsipModal()" class="px-3 py-2 rounded-xl bg-[#0077b6] text-white font-bold text-xs flex items-center gap-1.5">
+              <i class="fa-solid fa-cloud-arrow-up"></i> Upload
+            </button>
+          </div>
+          <div id="arsipListGrid" class="space-y-3"></div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECTION: KEUANGAN MADRASAH & REKAPAN KAS                        -->
+        <!-- =============================================================== -->
+        <section id="section-keuangan" class="app-section hidden space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <button type="button" onclick="navigateTo('dashboard')" class="btn-back">
+                <i class="fa-solid fa-arrow-left"></i> Kembali
+              </button>
+              <h2 class="text-base font-extrabold text-slate-900 dark:text-white">Keuangan Madrasah</h2>
+            </div>
+            <button type="button" onclick="openKeuanganModal()" class="admin-only px-3 py-2 rounded-xl bg-[#0077b6] hover:bg-[#005f87] text-white font-bold text-xs flex items-center gap-1.5">
+              <i class="fa-solid fa-plus"></i> Catat
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-3 border border-slate-100 dark:border-slate-700 text-center shadow-xs">
+              <p class="text-[10px] font-bold text-slate-400 uppercase">Uang Masuk</p>
+              <p class="text-xs sm:text-sm font-extrabold text-emerald-600 dark:text-emerald-400 mt-1 truncate" id="keuTotalMasuk">Rp 0</p>
+            </div>
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-3 border border-slate-100 dark:border-slate-700 text-center shadow-xs">
+              <p class="text-[10px] font-bold text-slate-400 uppercase">Uang Keluar</p>
+              <p class="text-xs sm:text-sm font-extrabold text-rose-600 dark:text-rose-400 mt-1 truncate" id="keuTotalKeluar">Rp 0</p>
+            </div>
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-3 border border-slate-100 dark:border-slate-700 text-center shadow-xs">
+              <p class="text-[10px] font-bold text-slate-400 uppercase">Saldo Kas</p>
+              <p class="text-xs sm:text-sm font-extrabold text-[#0077b6] dark:text-sky-400 mt-1 truncate" id="keuSaldo">Rp 0</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <select id="filterKeuBulan" onchange="loadKeuanganData()" class="form-input text-[11px] py-2 bg-white dark:bg-slate-800">
+              <option value="Semua">Semua Bulan</option>
+              <option>Januari</option><option>Februari</option><option>Maret</option><option>April</option>
+              <option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option>
+              <option>September</option><option>Oktober</option><option>November</option><option>Desember</option>
+            </select>
+            <select id="filterKeuJenis" onchange="loadKeuanganData()" class="form-input text-[11px] py-2 bg-white dark:bg-slate-800">
+              <option value="Semua">Masuk &amp; Keluar</option>
+              <option value="Masuk">Uang Masuk</option>
+              <option value="Keluar">Uang Keluar</option>
+            </select>
+            <select id="filterKeuKategori" onchange="loadKeuanganData()" class="form-input text-[11px] py-2 bg-white dark:bg-slate-800">
+              <option value="Semua">Semua Kategori</option>
+              <option>Daftar Ulang</option>
+              <option>Kebersihan</option>
+              <option>Madrasah</option>
+              <option>PHBI</option>
+              <option>Porsadin FKDT</option>
+              <option>Syahriyah</option>
+              <option>Ujian Semester I</option>
+              <option>Ujian Semester II</option>
+              <option>Operasional/Lainnya</option>
+            </select>
+          </div>
+
+          <div id="keuanganListCards" class="space-y-2.5"></div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECTION: SETORAN ASATIDZ (HANYA UANG MASUK NAMA SANTRI)         -->
+        <!-- =============================================================== -->
+        <section id="section-asatidz" class="app-section hidden space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <button type="button" onclick="navigateTo('dashboard')" class="btn-back">
+                <i class="fa-solid fa-arrow-left"></i> Kembali
+              </button>
+              <h2 class="text-base font-extrabold text-slate-900 dark:text-white">Setoran Asatidz</h2>
+            </div>
+            <button type="button" onclick="openAsatidzModal()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5">
+              <i class="fa-solid fa-plus"></i> Catat Masuk
+            </button>
+          </div>
+
+          <div class="bg-gradient-to-r from-emerald-600 to-teal-600 rounded-2xl p-4 text-white flex items-center justify-between shadow-sm">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-100">Total Uang Masuk (Setoran Santri)</p>
+              <p class="text-xl font-extrabold mt-0.5" id="astTotalMasuk">Rp 0</p>
+            </div>
+            <span id="astRoleBadge" class="px-2.5 py-1 rounded-full bg-white/20 text-[10px] font-bold">Hanya Uang Masuk</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <select id="filterAstBulan" onchange="loadAsatidzData()" class="form-input text-[11px] py-2 bg-white dark:bg-slate-800">
+              <option value="Semua">Semua Bulan</option>
+              <option>Januari</option><option>Februari</option><option>Maret</option><option>April</option>
+              <option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option>
+              <option>September</option><option>Oktober</option><option>November</option><option>Desember</option>
+            </select>
+            <select id="filterAstKategori" onchange="loadAsatidzData()" class="form-input text-[11px] py-2 bg-white dark:bg-slate-800">
+              <option value="Semua">Semua Kategori</option>
+              <option>Daftar Ulang</option>
+              <option>Kebersihan</option>
+              <option>Madrasah</option>
+              <option>PHBI</option>
+              <option>Porsadin FKDT</option>
+              <option>Syahriyah</option>
+              <option>Ujian Semester I</option>
+              <option>Ujian Semester II</option>
+              <option>Operasional/Lainnya</option>
+            </select>
+            <select id="filterAstKelas" onchange="loadAsatidzData()" class="form-input text-[11px] py-2 bg-white dark:bg-slate-800"></select>
+          </div>
+
+          <div id="asatidzListCards" class="space-y-2.5"></div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECTION: REKAP SETORAN PER KELAS (ADMIN SEMUA / GURU KELASNYA)  -->
+        <!-- =============================================================== -->
+        <section id="section-rekap-setoran" class="app-section hidden space-y-4">
+          <div class="flex items-center gap-2.5">
+            <button type="button" onclick="navigateTo('dashboard')" class="btn-back">
+              <i class="fa-solid fa-arrow-left"></i> Kembali
+            </button>
+            <h2 class="text-base font-extrabold text-slate-900 dark:text-white">Rekap Setoran Kelas</h2>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <select id="rekapSetBulan" onchange="loadRekapSetoran()" class="form-input text-[11px] py-2 bg-white dark:bg-slate-800">
+              <option value="Semua">Semua Bulan</option>
+              <option>Januari</option><option>Februari</option><option>Maret</option><option>April</option>
+              <option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option>
+              <option>September</option><option>Oktober</option><option>November</option><option>Desember</option>
+            </select>
+            <input type="number" id="rekapSetTahun" onchange="loadRekapSetoran()" value="2026" class="form-input text-[11px] py-2">
+            <select id="rekapSetKelas" onchange="loadRekapSetoran()" class="form-input text-[11px] py-2 bg-white dark:bg-slate-800"></select>
+          </div>
+
+          <div class="bg-gradient-to-r from-[#005f87] to-[#0096c7] rounded-2xl p-4 text-white flex items-center justify-between shadow-sm">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-sky-100">Total Hasil Setoran</p>
+              <p class="text-xl font-extrabold mt-0.5" id="rekapSetGrandTotal">Rp 0</p>
+            </div>
+            <span id="rekapSetCountBadge" class="px-2.5 py-1 rounded-full bg-white/20 text-[10px] font-bold">0 transaksi</span>
+          </div>
+
+          <div class="space-y-2">
+            <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-1">Ringkasan Per Kelas</h3>
+            <div id="rekapSetPerKelasCards" class="space-y-2"></div>
+          </div>
+
+          <div class="space-y-2">
+            <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-1">Rincian Per Kategori</h3>
+            <div id="rekapSetPerKatCards" class="space-y-2"></div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECTION: ABSEN ASATIDZ (ADMIN)                                  -->
+        <!-- =============================================================== -->
+        <section id="section-absen-asatidz" class="app-section hidden space-y-4">
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="navigateTo('dashboard')" class="btn-back">
+              <i class="fa-solid fa-arrow-left"></i> Kembali
+            </button>
+            <h2 class="text-base font-extrabold text-slate-900 dark:text-white">Absen Asatidz</h2>
+          </div>
+
+          <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-xs flex gap-2 items-end">
+            <div class="flex-1">
+              <label class="form-label">Tanggal</label>
+              <input type="date" id="absenAstTanggal" class="form-input text-xs">
+            </div>
+            <button type="button" id="btnLoadAbsenAst" onclick="loadAbsensiAsatidzList()" class="px-4 py-2.5 rounded-xl bg-[#0077b6] text-white font-bold text-xs">
+              <i class="fa-solid fa-magnifying-glass mr-1"></i>Tampilkan
+            </button>
+          </div>
+
+          <div id="absenAstResultBox" class="hidden bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-xs overflow-hidden">
+            <div class="p-3.5 border-b border-slate-100 dark:border-slate-700 flex items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/80">
+              <div>
+                <span id="absenAstStatusBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Belum Disimpan</span>
+                <p id="absenAstCountText" class="text-[11px] text-slate-500 mt-1">0 asatidz</p>
+              </div>
+              <button type="button" onclick="markAllAstHadir()" class="text-[11px] font-bold px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+                <i class="fa-solid fa-check-double mr-1"></i>Semua Hadir
+              </button>
+            </div>
+            <div id="absenAstListContainer" class="divide-y divide-slate-100 dark:divide-slate-700"></div>
+            <div class="p-3.5 border-t border-slate-100 dark:border-slate-700">
+              <button type="button" id="btnSaveAbsenAst" onclick="submitAbsensiAsatidzBatch()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition">
+                <i class="fa-solid fa-floppy-disk mr-1.5"></i>Simpan Absen Asatidz
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECTION: REKAP ABSEN SISWA (HARIAN & BULANAN PER KELAS)         -->
+        <!-- =============================================================== -->
+        <section id="section-rekap-siswa" class="app-section hidden space-y-4">
+          <div class="flex items-center gap-2.5">
+            <button type="button" onclick="navigateTo('dashboard')" class="btn-back">
+              <i class="fa-solid fa-arrow-left"></i> Kembali
+            </button>
+            <h2 class="text-base font-extrabold text-slate-900 dark:text-white">Rekap Absen Siswa</h2>
+          </div>
+
+          <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-100 dark:border-slate-700 space-y-3">
+            <div class="grid grid-cols-2 gap-2">
+              <select id="rekapSiswaMode" onchange="toggleRekapMode('Siswa'); loadRekapSiswa();" class="form-input text-xs bg-white dark:bg-slate-900">
+                <option value="Bulanan">Rekap Bulanan (Evaluasi)</option>
+                <option value="Harian">Rekap Harian</option>
+              </select>
+              <select id="rekapSiswaKelas" onchange="loadRekapSiswa()" class="form-input text-xs bg-white dark:bg-slate-900"></select>
+            </div>
+            <div id="wrapRekapSiswaHarian" class="hidden">
+              <input type="date" id="rekapSiswaTanggal" onchange="loadRekapSiswa()" class="form-input text-xs">
+            </div>
+            <div id="wrapRekapSiswaBulanan" class="grid grid-cols-2 gap-2">
+              <select id="rekapSiswaBulan" onchange="loadRekapSiswa()" class="form-input text-xs bg-white dark:bg-slate-900">
+                <option>Januari</option><option>Februari</option><option>Maret</option><option>April</option>
+                <option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option>
+                <option>September</option><option>Oktober</option><option>November</option><option>Desember</option>
+              </select>
+              <input type="number" id="rekapSiswaTahun" onchange="loadRekapSiswa()" value="2026" class="form-input text-xs">
+            </div>
+          </div>
+
+          <div id="rekapSiswaCards" class="space-y-2.5"></div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECTION: REKAP ABSEN ASATIDZ (HARIAN & BULANAN)                 -->
+        <!-- =============================================================== -->
+        <section id="section-rekap-asatidz" class="app-section hidden space-y-4">
+          <div class="flex items-center gap-2.5">
+            <button type="button" onclick="navigateTo('dashboard')" class="btn-back">
+              <i class="fa-solid fa-arrow-left"></i> Kembali
+            </button>
+            <h2 class="text-base font-extrabold text-slate-900 dark:text-white">Rekap Absen Asatidz</h2>
+          </div>
+
+          <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-100 dark:border-slate-700 space-y-3">
+            <div class="grid grid-cols-2 gap-2">
+              <select id="rekapAstMode" onchange="toggleRekapMode('Ast'); loadRekapAsatidz();" class="form-input text-xs bg-white dark:bg-slate-900">
+                <option value="Bulanan">Rekap Bulanan (Evaluasi)</option>
+                <option value="Harian">Rekap Harian</option>
+              </select>
+              <select id="rekapAstKelas" onchange="loadRekapAsatidz()" class="form-input text-xs bg-white dark:bg-slate-900">
+                <option value="Semua">Semua Kelas</option>
+                <option value="Kelas 1">Kelas 1</option><option value="Kelas 2">Kelas 2</option>
+                <option value="Kelas 3">Kelas 3</option><option value="Kelas 4">Kelas 4</option>
+                <option value="Wustho">Wustho</option>
+              </select>
+            </div>
+            <div id="wrapRekapAstHarian" class="hidden">
+              <input type="date" id="rekapAstTanggal" onchange="loadRekapAsatidz()" class="form-input text-xs">
+            </div>
+            <div id="wrapRekapAstBulanan" class="grid grid-cols-2 gap-2">
+              <select id="rekapAstBulan" onchange="loadRekapAsatidz()" class="form-input text-xs bg-white dark:bg-slate-900">
+                <option>Januari</option><option>Februari</option><option>Maret</option><option>April</option>
+                <option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option>
+                <option>September</option><option>Oktober</option><option>November</option><option>Desember</option>
+              </select>
+              <input type="number" id="rekapAstTahun" onchange="loadRekapAsatidz()" value="2026" class="form-input text-xs">
+            </div>
+          </div>
+
+          <div id="rekapAstCards" class="space-y-2.5"></div>
+        </section>
+
+      </main>
+
+      <!-- ================================================================= -->
+      <!-- BOTTOM NAVIGATION BAR + FLOATING CENTER BUTTON (FAB)              -->
+      <!-- ================================================================= -->
+      <nav class="bottom-nav-bar max-w-md md:max-w-3xl lg:max-w-5xl mx-auto bg-white dark:bg-slate-800 rounded-t-2xl border-t border-slate-100 dark:border-slate-700">
+        <button type="button" data-nav="dashboard" onclick="navigateTo('dashboard')" class="mobile-nav-item active">
+          <i class="fa-solid fa-house"></i>
+          <span>BERANDA</span>
+        </button>
+        <button type="button" data-nav="siswa" onclick="navigateTo('siswa')" class="mobile-nav-item">
+          <i class="fa-solid fa-user-graduate"></i>
+          <span>SISWA</span>
+        </button>
+
+        <!-- TOMBOL TENGAH MENGAMBANG (FAB) -->
+        <div class="bottom-nav-fab-wrap">
+          <button type="button" onclick="openModal('modalQuickAction')"
+            class="bottom-nav-fab bg-white dark:bg-slate-800 shadow-lg border-2 border-slate-100 dark:border-slate-700 text-[#0077b6] dark:text-sky-400 hover:scale-105 active:scale-95 transition"
+            title="Menu Cepat">
+            <i class="fa-solid fa-th-large"></i>
+          </button>
+        </div>
+
+        <button type="button" data-nav="absensi" onclick="navigateTo('absensi')" class="mobile-nav-item">
+          <i class="fa-solid fa-clipboard-check"></i>
+          <span>ABSEN</span>
+        </button>
+        <button type="button" data-nav="keuangan" onclick="navigateTo('keuangan')" class="mobile-nav-item">
+          <i class="fa-solid fa-sack-dollar"></i>
+          <span>KEUANGAN</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL MENU CEPAT (FAB)                                                -->
+  <!-- ===================================================================== -->
+  <div id="modalQuickAction" class="modal-backdrop hidden">
+    <div class="modal-card max-w-sm">
+      <div class="modal-header">
+        <h3 class="font-extrabold text-slate-900 dark:text-white text-sm">Menu Aksi Cepat</h3>
+        <button type="button" onclick="closeModal('modalQuickAction')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-4 grid grid-cols-2 gap-3">
+        <button type="button" onclick="closeModal('modalQuickAction'); navigateTo('absensi');" class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold text-xs flex flex-col items-center gap-2">
+          <i class="fa-solid fa-check-double text-xl"></i>
+          <span>Absen Hari Ini</span>
+        </button>
+        <button type="button" onclick="closeModal('modalQuickAction'); openQuickRapotPicker();" class="p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 font-bold text-xs flex flex-col items-center gap-2">
+          <i class="fa-solid fa-award text-xl"></i>
+          <span>Isi Rapot</span>
+        </button>
+        <button type="button" onclick="closeModal('modalQuickAction'); openSiswaModal();" class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/60 text-[#0077b6] dark:text-sky-300 font-bold text-xs flex flex-col items-center gap-2">
+          <i class="fa-solid fa-user-plus text-xl"></i>
+          <span>Tambah Siswa</span>
+        </button>
+        <button type="button" onclick="closeModal('modalQuickAction'); openKeuanganModal();" class="admin-only p-3.5 rounded-2xl bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 font-bold text-xs flex flex-col items-center gap-2">
+          <i class="fa-solid fa-sack-dollar text-xl"></i>
+          <span>Catat Keuangan</span>
+        </button>
+        <button type="button" onclick="closeModal('modalQuickAction'); openArsipModal();" class="admin-only p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 font-bold text-xs flex flex-col items-center gap-2">
+          <i class="fa-solid fa-cloud-arrow-up text-xl"></i>
+          <span>Upload Arsip</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL NOTIFIKASI                                                      -->
+  <!-- ===================================================================== -->
+  <div id="modalNotif" class="modal-backdrop hidden">
+    <div class="modal-card max-w-sm">
+      <div class="modal-header">
+        <h3 class="font-extrabold text-slate-900 dark:text-white text-sm">Notifikasi Madrasah</h3>
+        <button type="button" onclick="closeModal('modalNotif')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-4 space-y-2.5 text-xs">
+        <div class="p-3 rounded-xl bg-sky-50 dark:bg-sky-950/50 text-sky-900 dark:text-sky-200">
+          <p class="font-bold">Sistem Siap Digunakan</p>
+          <p class="text-slate-500 dark:text-slate-400 mt-0.5">Gunakan menu Absen Centang untuk merekap kehadiran siswa hari ini secara batch.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200">
+          <p class="font-bold">Penyimpanan Terintegrasi</p>
+          <p class="text-slate-500 dark:text-slate-400 mt-0.5">Upload Foto, KK, dan Arsip otomatis tersimpan ke Google Drive saat di-deploy ke Apps Script.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL FORM SISWA                                                      -->
+  <!-- ===================================================================== -->
+  <div id="modalSiswa" class="modal-backdrop hidden">
+    <div class="modal-card max-w-md">
+      <div class="modal-header">
+        <h3 class="font-extrabold text-slate-900 dark:text-white text-sm" id="modalSiswaTitle">Tambah Data Siswa</h3>
+        <button type="button" onclick="closeModal('modalSiswa')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form id="formSiswa" class="p-4 space-y-3 overflow-y-auto max-h-[75vh]">
+        <input type="hidden" id="siswaId">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="form-label">No. Stambuk</label>
+            <input type="text" id="siswaStambuk" class="form-input" placeholder="2026001">
+          </div>
+          <div>
+            <label class="form-label">Nama Lengkap *</label>
+            <input type="text" id="siswaNama" required class="form-input" placeholder="Contoh: Ahmad Zaidan">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="form-label">Tempat Lahir</label>
+            <input type="text" id="siswaTempatLahir" class="form-input" placeholder="Brebes">
+          </div>
+          <div>
+            <label class="form-label">Tanggal Lahir</label>
+            <input type="date" id="siswaTanggalLahir" min="2005-01-01" max="2050-12-31" class="form-input">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="form-label">Kelas *</label>
+            <select id="siswaKelas" required class="form-input bg-white dark:bg-slate-800">
+              <option value="Kelas 1">Kelas 1</option>
+              <option value="Kelas 2">Kelas 2</option>
+              <option value="Kelas 3">Kelas 3</option>
+              <option value="Kelas 4">Kelas 4</option>
+              <option value="Wustho">Wustho</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">NIK *</label>
+            <input type="text" id="siswaNik" required class="form-input" placeholder="16 digit NIK">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="form-label">Nama Orang Tua</label>
+            <input type="text" id="siswaOrtu" class="form-input" placeholder="Nama Wali">
+          </div>
+          <div>
+            <label class="form-label">No. HP Ortu</label>
+            <input type="text" id="siswaHp" class="form-input" placeholder="08xxxxxxxx">
+          </div>
+        </div>
+        <div>
+          <label class="form-label">Alamat</label>
+          <input type="text" id="siswaAlamat" class="form-input" placeholder="Alamat lengkap">
+        </div>
+        <div class="pt-1">
+          <label class="form-label">Foto Siswa (Opsional)</label>
+          <input type="file" id="siswaFotoInput" accept="image/*" class="text-[11px] w-full text-slate-500">
+        </div>
+        <div class="pt-3 flex justify-end gap-2 border-t border-slate-100 dark:border-slate-700">
+          <button type="button" onclick="closeModal('modalSiswa')" class="btn-secondary">Batal</button>
+          <button type="submit" id="btnSaveSiswa" class="btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DETAIL SISWA & SYAHRIYAH                                        -->
+  <!-- ===================================================================== -->
+  <div id="modalSiswaDetail" class="modal-backdrop hidden">
+    <div class="modal-card max-w-lg">
+      <div class="modal-header no-print">
+        <h3 class="font-extrabold text-slate-900 dark:text-white text-sm">Kartu Pelajar &amp; Syahriyah Siswa</h3>
+        <button type="button" onclick="closeModal('modalSiswaDetail')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div class="p-4 space-y-4 overflow-y-auto max-h-[80vh]">
+        <div id="detailSiswaHeader"></div>
+        <div class="flex justify-end no-print">
+          <button type="button" onclick="printKartuSiswa()" class="px-3.5 py-2 rounded-xl bg-[#0077b6] hover:bg-[#005f87] text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition">
+            <i class="fa-solid fa-print"></i> Cetak / Simpan Kartu
+          </button>
+        </div>
+
+        <form id="formSyahriyah" class="bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-2xl p-3.5 space-y-2.5">
+          <h4 class="font-bold text-xs text-emerald-900 dark:text-emerald-300"><i class="fa-solid fa-money-bill-wave mr-1.5"></i>Catat Pembayaran Syahriyah</h4>
+          <input type="hidden" id="syahriyahSiswaId">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="form-label">Bulan</label>
+              <select id="syhBulan" class="form-input text-xs bg-white dark:bg-slate-800">
+                <option>Juli</option><option>Agustus</option><option>September</option><option>Oktober</option>
+                <option>November</option><option>Desember</option><option>Januari</option><option>Februari</option>
+                <option>Maret</option><option>April</option><option>Mei</option><option>Juni</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Tahun</label>
+              <input type="number" id="syhTahun" class="form-input text-xs" value="2026">
+            </div>
+            <div>
+              <label class="form-label">Nominal (Rp)</label>
+              <input type="number" id="syhNominal" class="form-input text-xs" value="75000" required>
+            </div>
+            <div>
+              <label class="form-label">Status</label>
+              <select id="syhStatus" class="form-input text-xs bg-white dark:bg-slate-800">
+                <option value="Lunas">Lunas</option>
+                <option value="Belum">Belum</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Tanggal Bayar</label>
+              <input type="date" id="syhTanggal" class="form-input text-xs">
+            </div>
+            <div>
+              <label class="form-label">Keterangan</label>
+              <input type="text" id="syhKet" class="form-input text-xs" placeholder="Tunai / Transfer">
+            </div>
+          </div>
+          <button type="submit" id="btnSaveSyahriyah" class="w-full btn-primary text-xs py-2">Simpan Pembayaran</button>
+        </form>
+
+        <div>
+          <h4 class="font-bold text-xs text-slate-700 dark:text-slate-300 mb-2">Riwayat Pembayaran</h4>
+          <div id="syahriyahHistoryList" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL RAPOT DIGITAL & PREVIEW CETAK                                   -->
+  <!-- ===================================================================== -->
+  <div id="modalRapot" class="modal-backdrop hidden">
+    <div class="modal-card max-w-md">
+      <div class="modal-header no-print">
+        <h3 class="font-extrabold text-slate-900 dark:text-white text-sm">Rapot Digital Siswa</h3>
+        <button type="button" onclick="closeModal('modalRapot')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div class="p-4 space-y-3.5 overflow-y-auto max-h-[80vh]" id="rapotPrintableArea">
+        <div class="pb-2.5 border-b border-slate-200 dark:border-slate-700">
+          <p class="text-[10px] font-bold text-[#0077b6] uppercase">MHM PAKIJANGAN — RAPOT DIGITAL</p>
+          <h4 class="text-base font-extrabold text-slate-900 dark:text-white" id="rapotSiswaNama">-</h4>
+          <p class="text-xs text-slate-500" id="rapotSiswaMeta">-</p>
+          <div class="flex gap-2 mt-2 no-print">
+            <select id="rapotSemester" onchange="loadSelectedRapot()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold bg-white dark:bg-slate-800">
+              <option value="Ganjil">Semester Ganjil</option>
+              <option value="Genap">Semester Genap</option>
+            </select>
+            <input type="text" id="rapotTahunAjaran" onchange="loadSelectedRapot()" value="2026/2027" class="w-28 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold bg-white dark:bg-slate-800">
+          </div>
+        </div>
+        <input type="hidden" id="rapotSiswaId">
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-slate-500 uppercase">Nilai Mata Pelajaran</span>
+            <button type="button" onclick="addRapotMapelRow()" class="no-print text-xs font-bold text-[#0077b6]">+ Mapel</button>
+          </div>
+          <div id="rapotMapelContainer" class="space-y-2"></div>
+        </div>
+
+        <div>
+          <label class="form-label">Catatan Wali Kelas</label>
+          <textarea id="rapotCatatan" rows="2" class="form-input text-xs" placeholder="Catatan perkembangan siswa..."></textarea>
+        </div>
+
+        <div class="pt-2 flex justify-between gap-2 border-t border-slate-100 dark:border-slate-700 no-print">
+          <button type="button" onclick="window.print()" class="btn-secondary text-xs"><i class="fa-solid fa-print mr-1"></i>Cetak</button>
+          <button type="button" id="btnSaveRapot" onclick="submitRapot()" class="btn-primary text-xs">Simpan Rapot</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL MATA PELAJARAN & KITAB (ADMIN)                                  -->
+  <!-- ===================================================================== -->
+  <div id="modalMapel" class="modal-backdrop hidden">
+    <div class="modal-card max-w-md">
+      <div class="modal-header">
+        <h3 class="font-extrabold text-slate-900 dark:text-white text-sm" id="modalMapelTitle">Tambah Mata Pelajaran</h3>
+        <button type="button" onclick="closeModal('modalMapel')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form id="formMapel" class="p-4 space-y-3">
+        <input type="hidden" id="mapelId">
+        <div>
+          <label class="form-label">Nama Mata Pelajaran *</label>
+          <input type="text" id="mapelNama" required class="form-input" placeholder="Contoh: Tauhid">
+        </div>
+        <div>
+          <label class="form-label">Nama Kitab *</label>
+          <input type="text" id="mapelKitab" required class="form-input" placeholder="Contoh: Aqidatul Awam">
+        </div>
+        <div>
+          <label class="form-label">Kelas *</label>
+          <select id="mapelKelas" required class="form-input bg-white dark:bg-slate-800">
+            <option value="Kelas 1">Kelas 1</option>
+            <option value="Kelas 2">Kelas 2</option>
+            <option value="Kelas 3">Kelas 3</option>
+            <option value="Kelas 4">Kelas 4</option>
+            <option value="Wustho">Wustho</option>
+          </select>
+        </div>
+        <div class="pt-3 flex justify-end gap-2 border-t border-slate-100 dark:border-slate-700">
+          <button type="button" onclick="closeModal('modalMapel')" class="btn-secondary">Batal</button>
+          <button type="submit" id="btnSaveMapel" class="btn-primary">Simpan Mapel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL GURU / USER (NAMA, KK, KTP, TAHUN MASUK)                        -->
+  <!-- ===================================================================== -->
+  <div id="modalGuru" class="modal-backdrop hidden">
+    <div class="modal-card max-w-md">
+      <div class="modal-header">
+        <h3 class="font-extrabold text-slate-900 dark:text-white text-sm" id="modalGuruTitle">Tambah Guru / Pengguna</h3>
+        <button type="button" onclick="closeModal('modalGuru')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form id="formGuru" class="p-4 space-y-3 overflow-y-auto max-h-[80vh]">
+        <input type="hidden" id="guruId">
+        <div>
+          <label class="form-label">Nama Lengkap &amp; Gelar *</label>
+          <input type="text" id="guruNama" required class="form-input" placeholder="Ust. Ahmad Fauzi, S.Pd.I">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="form-label">Tempat Lahir</label>
+            <input type="text" id="guruTempatLahir" class="form-input" placeholder="Brebes">
+          </div>
+          <div>
+            <label class="form-label">Tanggal Lahir</label>
+            <input type="date" id="guruTanggalLahir" class="form-input">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="form-label">Username *</label>
+            <input type="text" id="guruUsername" required class="form-input">
+          </div>
+          <div>
+            <label class="form-label">Password <span id="pwdHint" class="text-[10px] font-normal text-slate-400">(wajib)</span></label>
+            <input type="password" id="guruPassword" class="form-input">
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="form-label">No. KK</label>
+            <input type="text" id="guruNoKk" class="form-input text-xs" placeholder="16 digit KK">
+          </div>
+          <div>
+            <label class="form-label">No. KTP (NIK)</label>
+            <input type="text" id="guruNoKtp" class="form-input text-xs" placeholder="16 digit KTP">
+          </div>
+          <div>
+            <label class="form-label">Tahun Masuk</label>
+            <input type="number" id="guruTahunMasuk" class="form-input text-xs" placeholder="2024">
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="form-label">Scan KK</label>
+            <input type="file" id="guruKkInput" accept="image/*,application/pdf" class="text-[11px] w-full text-slate-500">
+          </div>
+          <div>
+            <label class="form-label">Scan KTP</label>
+            <input type="file" id="guruKtpInput" accept="image/*,application/pdf" class="text-[11px] w-full text-slate-500">
+          </div>
+          <div>
+            <label class="form-label">Upload Ijazah</label>
+            <input type="file" id="guruIjazahInput" accept="image/*,application/pdf" class="text-[11px] w-full text-slate-500">
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="form-label">Role</label>
+            <select id="guruRole" onchange="toggleKelasTugasField()" class="form-input bg-white dark:bg-slate-800">
+              <option value="Guru">Guru</option>
+              <option value="Admin">Admin</option>
+            </select>
+          </div>
+          <div id="wrapKelasTugas">
+            <label class="form-label">Kelas Tugas</label>
+            <select id="guruKelasTugas" class="form-input bg-white dark:bg-slate-800">
+              <option value="Kelas 1">Kelas 1</option>
+              <option value="Kelas 2">Kelas 2</option>
+              <option value="Kelas 3">Kelas 3</option>
+              <option value="Kelas 4">Kelas 4</option>
+              <option value="Wustho">Wustho</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">Status</label>
+            <select id="guruStatus" class="form-input bg-white dark:bg-slate-800">
+              <option value="Aktif">Aktif</option>
+              <option value="Nonaktif">Nonaktif</option>
+            </select>
+          </div>
+        </div>
+        <div class="pt-3 flex justify-end gap-2 border-t border-slate-100 dark:border-slate-700">
+          <button type="button" onclick="closeModal('modalGuru')" class="btn-secondary">Batal</button>
+          <button type="submit" id="btnSaveGuru" class="btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL INVENTARIS                                                      -->
+  <!-- ===================================================================== -->
+  <div id="modalInventaris" class="modal-backdrop hidden">
+    <div class="modal-card max-w-md">
+      <div class="modal-header">
+        <h3 class="font-extrabold text-slate-900 dark:text-white text-sm" id="modalInvTitle">Tambah Barang Inventaris</h3>
+        <button type="button" onclick="closeModal('modalInventaris')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form id="formInventaris" class="p-4 space-y-3">
+        <input type="hidden" id="invId">
+        <div>
+          <label class="form-label">Nama Barang *</label>
+          <input type="text" id="invNama" required class="form-input" placeholder="Kursi Guru">
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="form-label">Jumlah *</label>
+            <input type="number" id="invJumlah" required min="1" value="1" class="form-input">
+          </div>
+          <div>
+            <label class="form-label">Kondisi</label>
+            <select id="invKondisi" class="form-input bg-white dark:bg-slate-800">
+              <option value="Baik">Baik</option>
+              <option value="Rusak Ringan">Rusak Ringan</option>
+              <option value="Rusak Berat">Rusak Berat</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">Lokasi</label>
+            <input type="text" id="invLokasi" class="form-input" placeholder="Ruang Kelas 1">
+          </div>
+        </div>
+        <div>
+          <label class="form-label">Keterangan</label>
+          <input type="text" id="invKet" class="form-input" placeholder="Catatan">
+        </div>
+        <div class="pt-3 flex justify-end gap-2 border-t border-slate-100 dark:border-slate-700">
+          <button type="button" onclick="closeModal('modalInventaris')" class="btn-secondary">Batal</button>
+          <button type="submit" id="btnSaveInv" class="btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL ARSIP IJAZAH SANTRI                                             -->
+  <!-- ===================================================================== -->
+  <div id="modalArsip" class="modal-backdrop hidden">
+    <div class="modal-card max-w-md">
+      <div class="modal-header">
+        <h3 class="font-extrabold text-slate-900 dark:text-white text-sm" id="modalArsipTitle">Upload Arsip Ijazah Santri</h3>
+        <button type="button" onclick="closeModal('modalArsip')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form id="formArsip" class="p-4 space-y-3">
+        <input type="hidden" id="arsipId">
+        <div>
+          <label class="form-label">Nama Santri *</label>
+          <input type="text" id="arsipNamaSantri" required class="form-input" placeholder="Contoh: Ahmad Syafiq Maulana">
+        </div>
+        <div>
+          <label class="form-label">Tahun Angkatan *</label>
+          <input type="number" id="arsipTahunAngkatan" required class="form-input" placeholder="2025">
+        </div>
+        <div>
+          <label class="form-label">File Ijazah — Halaman Depan (PDF / Gambar)</label>
+          <input type="file" id="arsipFileDepan" accept="image/*,application/pdf" class="text-xs text-slate-500 w-full">
+        </div>
+        <div>
+          <label class="form-label">File Ijazah — Halaman Belakang (PDF / Gambar)</label>
+          <input type="file" id="arsipFileBelakang" accept="image/*,application/pdf" class="text-xs text-slate-500 w-full">
+        </div>
+        <div class="pt-3 flex justify-end gap-2 border-t border-slate-100 dark:border-slate-700">
+          <button type="button" onclick="closeModal('modalArsip')" class="btn-secondary">Batal</button>
+          <button type="submit" id="btnSaveArsip" class="btn-primary">Simpan Ijazah</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL KEUANGAN MADRASAH                                               -->
+  <!-- ===================================================================== -->
+  <div id="modalKeuangan" class="modal-backdrop hidden">
+    <div class="modal-card max-w-md">
+      <div class="modal-header">
+        <h3 class="font-extrabold text-slate-900 dark:text-white text-sm" id="modalKeuTitle">Catat Transaksi Keuangan</h3>
+        <button type="button" onclick="closeModal('modalKeuangan')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form id="formKeuangan" class="p-4 space-y-3">
+        <input type="hidden" id="keuId">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="form-label">Tanggal *</label>
+            <input type="date" id="keuTanggal" required oninput="updateKeuanganBulanPreview()" class="form-input text-xs">
+            <p class="text-[10px] text-[#0077b6] dark:text-sky-400 font-bold mt-1" id="keuBulanOtomatis">Bulan: -</p>
+          </div>
+          <div>
+            <label class="form-label">Jenis Transaksi *</label>
+            <select id="keuJenis" class="form-input text-xs bg-white dark:bg-slate-800">
+              <option value="Masuk">Uang Masuk</option>
+              <option value="Keluar">Uang Keluar</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="form-label">Kategori Pembayaran *</label>
+            <select id="keuKategori" required class="form-input text-xs bg-white dark:bg-slate-800">
+              <option value="Daftar Ulang">Daftar Ulang</option>
+              <option value="Kebersihan">Kebersihan</option>
+              <option value="Madrasah">Madrasah</option>
+              <option value="PHBI">PHBI</option>
+              <option value="Porsadin FKDT">Porsadin FKDT</option>
+              <option value="Syahriyah">Syahriyah</option>
+              <option value="Ujian Semester I">Ujian Semester I</option>
+              <option value="Ujian Semester II">Ujian Semester II</option>
+              <option value="Operasional/Lainnya">Operasional/Lainnya</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">Nominal (Rp) *</label>
+            <input type="number" id="keuNominal" required min="1" class="form-input text-xs" placeholder="50000">
+          </div>
+        </div>
+        <div>
+          <label class="form-label">Kelas *</label>
+          <select id="keuKelas" required class="form-input text-xs bg-white dark:bg-slate-800">
+            <option value="Umum">-- Umum / Semua Kelas --</option>
+            <option value="Kelas 1">Kelas 1</option>
+            <option value="Kelas 2">Kelas 2</option>
+            <option value="Kelas 3">Kelas 3</option>
+            <option value="Kelas 4">Kelas 4</option>
+            <option value="Wustho">Wustho</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">Keterangan (Opsional)</label>
+          <input type="text" id="keuKeterangan" class="form-input text-xs" placeholder="Contoh: Pembayaran PHBI Maulid Nabi / Beli sapu">
+        </div>
+        <div class="pt-3 flex justify-end gap-2 border-t border-slate-100 dark:border-slate-700">
+          <button type="button" onclick="closeModal('modalKeuangan')" class="btn-secondary">Batal</button>
+          <button type="submit" id="btnSaveKeu" class="btn-primary">Simpan Transaksi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL SETORAN ASATIDZ (HANYA UANG MASUK + NAMA SANTRI)                -->
+  <!-- ===================================================================== -->
+  <div id="modalAsatidz" class="modal-backdrop hidden">
+    <div class="modal-card max-w-md">
+      <div class="modal-header">
+        <h3 class="font-extrabold text-slate-900 dark:text-white text-sm" id="modalAstTitle">Catat Uang Masuk Santri</h3>
+        <button type="button" onclick="closeModal('modalAsatidz')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form id="formAsatidz" class="p-4 space-y-3">
+        <input type="hidden" id="astId">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="form-label">Tanggal *</label>
+            <input type="date" id="astTanggal" required oninput="updateAsatidzBulanPreview()" class="form-input text-xs">
+            <p class="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold mt-1" id="astBulanOtomatis">Bulan: -</p>
+          </div>
+          <div>
+            <label class="form-label">Jenis Transaksi</label>
+            <div class="px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">
+              + Hanya Uang Masuk
+            </div>
+          </div>
+        </div>
+        <div>
+          <label class="form-label">Nama Santri (Input Admin) *</label>
+          <select id="astSiswaId" required class="form-input text-xs bg-white dark:bg-slate-800"></select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="form-label">Kategori Pembayaran *</label>
+            <select id="astKategori" required class="form-input text-xs bg-white dark:bg-slate-800">
+              <option value="Daftar Ulang">Daftar Ulang</option>
+              <option value="Kebersihan">Kebersihan</option>
+              <option value="Madrasah">Madrasah</option>
+              <option value="PHBI">PHBI</option>
+              <option value="Porsadin FKDT">Porsadin FKDT</option>
+              <option value="Syahriyah">Syahriyah</option>
+              <option value="Ujian Semester I">Ujian Semester I</option>
+              <option value="Ujian Semester II">Ujian Semester II</option>
+              <option value="Operasional/Lainnya">Operasional/Lainnya</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">Nominal (Rp) *</label>
+            <input type="number" id="astNominal" required min="1" class="form-input text-xs" placeholder="50000">
+          </div>
+        </div>
+        <div>
+          <label class="form-label">Keterangan (Opsional)</label>
+          <input type="text" id="astKeterangan" class="form-input text-xs" placeholder="Boleh dikosongkan...">
+        </div>
+        <div class="pt-3 flex justify-end gap-2 border-t border-slate-100 dark:border-slate-700">
+          <button type="button" onclick="closeModal('modalAsatidz')" class="btn-secondary">Batal</button>
+          <button type="submit" id="btnSaveAst" class="btn-primary bg-emerald-600 hover:bg-emerald-700">Simpan Uang Masuk</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL UPLOAD KK & FOTO SISWA                                          -->
+  <!-- ===================================================================== -->
+  <div id="modalUploadDokumen" class="modal-backdrop hidden">
+    <div class="modal-card max-w-md">
+      <div class="modal-header">
+        <h3 class="font-extrabold text-slate-900 dark:text-white text-sm">Upload Dokumen KK &amp; Foto Siswa</h3>
+        <button type="button" onclick="closeModal('modalUploadDokumen')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form id="formUploadDokumen" class="p-4 space-y-3.5">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="form-label">Pilih Kelas *</label>
+            <select id="uploadKelasSelect" onchange="filterUploadSiswaByKelas()" class="form-input text-xs bg-white dark:bg-slate-800"></select>
+          </div>
+          <div>
+            <label class="form-label">Pilih Nama Siswa *</label>
+            <select id="uploadSiswaId" required onchange="renderUploadDokumenStatus()" class="form-input text-xs bg-white dark:bg-slate-800"></select>
+          </div>
+        </div>
+        <div id="uploadDokumenStatus" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700 text-xs space-y-1"></div>
+        <div>
+          <label class="form-label">Upload / Ganti Foto Siswa</label>
+          <input type="file" id="uploadFotoFile" accept="image/*" class="text-xs w-full text-slate-500">
+        </div>
+        <div>
+          <label class="form-label">Upload / Ganti Scan KK (Kartu Keluarga)</label>
+          <input type="file" id="uploadKkFile" accept="image/*,application/pdf" class="text-xs w-full text-slate-500">
+        </div>
+        <div class="pt-2 flex justify-end gap-2 border-t border-slate-100 dark:border-slate-700">
+          <button type="button" onclick="closeModal('modalUploadDokumen')" class="btn-secondary">Batal</button>
+          <button type="submit" id="btnSaveUploadDok" class="btn-primary">Upload ke Drive</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL PILIH SISWA UNTUK RAPOT DIGITAL                                 -->
+  <!-- ===================================================================== -->
+  <div id="modalRapotPicker" class="modal-backdrop hidden">
+    <div class="modal-card max-w-md">
+      <div class="modal-header">
+        <h3 class="font-extrabold text-slate-900 dark:text-white text-sm">Pilih Siswa — Rapot Digital</h3>
+        <button type="button" onclick="closeModal('modalRapotPicker')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div class="p-4 space-y-3">
+        <input type="text" id="searchRapotSiswa" oninput="renderRapotPickerList()" placeholder="Cari nama atau kelas siswa..." class="form-input text-xs">
+        <div id="rapotPickerList" class="space-y-2 max-h-72 overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL UPLOAD LOGO MADRASAH + PANDUAN UKURAN                           -->
+  <!-- ===================================================================== -->
+  <div id="modalUploadLogo" class="modal-backdrop hidden">
+    <div class="modal-card max-w-md">
+      <div class="modal-header">
+        <h3 class="font-extrabold text-slate-900 dark:text-white text-sm">Upload Logo Madrasah</h3>
+        <button type="button" onclick="closeModal('modalUploadLogo')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form id="formUploadLogo" class="p-4 space-y-3.5">
+        <div class="bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 rounded-2xl p-3.5 flex items-center gap-3.5">
+          <div id="logoPreviewFrame" class="w-16 h-16 rounded-2xl bg-white dark:bg-slate-800 border-2 border-dashed border-[#0077b6] flex items-center justify-center overflow-hidden shrink-0 shadow-xs text-[#0077b6]">
+            <i class="fa-solid fa-mosque text-2xl"></i>
+          </div>
+          <div class="text-[11px] space-y-1 text-slate-700 dark:text-slate-200">
+            <p class="font-extrabold text-[#0077b6] dark:text-sky-300">Panduan Ukuran Agar Pas &amp; Rapi:</p>
+            <p>• <strong>Rasio:</strong> <span class="font-mono font-bold">1 : 1</span> (Persegi / Kotak)</p>
+            <p>• <strong>Ukuran Pas:</strong> <span class="font-mono font-bold">512 × 512 px</span> (min. 256 × 256 px)</p>
+            <p>• <strong>Format:</strong> PNG (transparan lebih rapi), JPG, WebP</p>
+          </div>
+        </div>
+
+        <div>
+          <label class="form-label">Pilih File Logo *</label>
+          <input type="file" id="logoFileInput" accept="image/png,image/jpeg,image/webp" onchange="previewLogoFile(this)" class="text-xs text-slate-500 w-full">
+          <p id="logoDimensiInfo" class="text-[11px] text-slate-400 mt-1"></p>
+        </div>
+
+        <div class="pt-2 flex flex-wrap justify-between gap-2 border-t border-slate-100 dark:border-slate-700">
+          <button type="button" onclick="resetAppLogo()" class="px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 text-xs font-bold">Reset Default</button>
+          <div class="flex gap-2">
+            <button type="button" onclick="closeModal('modalUploadLogo')" class="btn-secondary text-xs">Batal</button>
+            <button type="submit" id="btnSaveLogo" class="btn-primary text-xs">Simpan Logo</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL UBAH PASSWORD (ADMIN & ASATIDZ)                                 -->
+  <!-- ===================================================================== -->
+  <div id="modalUbahPassword" class="modal-backdrop hidden">
+    <div class="modal-card max-w-sm">
+      <div class="modal-header">
+        <h3 class="font-extrabold text-slate-900 dark:text-white text-sm">Ubah Password Akun</h3>
+        <button type="button" onclick="closeModal('modalUbahPassword')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form id="formUbahPassword" class="p-4 space-y-3">
+        <div>
+          <label class="form-label">Password Lama *</label>
+          <input type="password" id="pwdLama" required class="form-input" placeholder="Masukkan password saat ini">
+        </div>
+        <div>
+          <label class="form-label">Password Baru *</label>
+          <input type="password" id="pwdBaru" required minlength="4" class="form-input" placeholder="Minimal 4 karakter">
+        </div>
+        <div>
+          <label class="form-label">Konfirmasi Password Baru *</label>
+          <input type="password" id="pwdKonfirmasi" required minlength="4" class="form-input" placeholder="Ulangi password baru">
+        </div>
+        <div class="pt-2 flex justify-end gap-2 border-t border-slate-100 dark:border-slate-700">
+          <button type="button" onclick="closeModal('modalUbahPassword')" class="btn-secondary text-xs">Batal</button>
+          <button type="submit" id="btnSavePwd" class="btn-primary text-xs">Simpan Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL KONFIRMASI KUSTOM                                               -->
+  <!-- ===================================================================== -->
+  <div id="modalConfirm" class="modal-backdrop hidden z-[90]">
+    <div class="modal-card max-w-xs p-5 text-center space-y-3.5">
+      <div class="w-11 h-11 mx-auto rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <div>
+        <h4 class="font-extrabold text-slate-900 dark:text-white text-sm">Konfirmasi Hapus</h4>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" id="confirmMessage">Yakin ingin menghapus data ini?</p>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="closeModal('modalConfirm')" class="btn-secondary flex-1 text-xs">Batal</button>
+        <button type="button" id="btnConfirmOk" class="flex-1 py-2 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <?!= include('JavaScript'); ?>
+</body>
+</html>
